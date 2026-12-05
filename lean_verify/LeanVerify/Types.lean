@@ -1,12 +1,9 @@
+-- Grounded in augurx-gate (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def augurx_gateUnitCostWei : Nat := 100000
+def augurx_gateMaxCap : Nat := 10000
+def augurx_gateDecimals : Nat := 18
+inductive AugurxGateErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
